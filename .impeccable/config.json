@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T14:29:15.924Z",
+        "reason": "Escolha deliberada: fundo nude/papel tirado da referência quiet luxury enviada pela cliente (natureza-morta sobre fundo nude)"
+      }
+    ]
+  }
+}
