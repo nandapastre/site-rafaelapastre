@@ -28,8 +28,8 @@
 --bg:oklch(98.8% .004 85);        /* papel */
 --ivory:oklch(96.2% .016 80);     /* marfim */
 --sand:oklch(93.5% .022 75);      /* marfim mais quente: cartões */
---mist:oklch(91% .024 252);       /* azul-névoa */
---mist-2:oklch(95.5% .012 252);   /* névoa clara */
+--mist:oklch(90% .016 240);       /* azul-névoa */
+--mist-2:oklch(95% .008 240);   /* névoa clara */
 --navy:oklch(26% .08 260);        /* marinho da marca */
 --navy-2:oklch(32% .09 260);
 --navy-deep:oklch(20% .065 260);
@@ -80,6 +80,7 @@ p{margin:0}
 .title .sc{font-family:var(--script);font-weight:400;font-size:var(--fs-script);line-height:.9;color:var(--bronze);letter-spacing:0;margin-bottom:-.12em;padding-left:.05em}
 .title .caps{display:flex;align-items:center;gap:20px;font-family:var(--serif);font-weight:500;font-size:var(--fs-h4);line-height:1.25;letter-spacing:.2em;text-transform:uppercase}
 .title .caps::after{content:"";flex:none;width:clamp(40px,6vw,88px);height:1px;background:var(--bronze);opacity:.6}
+.title.solo .caps{font-size:var(--fs-h3);letter-spacing:.14em}
 .title.center{align-items:center;text-align:center}
 .title.center .caps::after{display:none}
 .dark .title,.title.light{color:var(--on-navy)}
@@ -93,8 +94,6 @@ p{margin:0}
 .btn:active{background:var(--navy-deep)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
 .btn.ghost:hover{border-color:var(--navy);background:var(--bg)}
-.btn.line{background:transparent;color:var(--bronze);border-color:var(--bronze);font-size:var(--fs-sm);letter-spacing:.14em;text-transform:uppercase}
-.btn.line:hover{background:var(--bronze);color:var(--on-navy)}
 .btn.brass{background:var(--brass);border-color:var(--brass);color:var(--navy-deep)}
 .btn.brass:hover{background:var(--brass-soft);border-color:var(--brass-soft)}
 .btn.onnavy{background:transparent;color:var(--on-navy);border-color:var(--line-navy)}
@@ -121,7 +120,7 @@ p{margin:0}
 .phone:hover{color:var(--bronze)}
 
 /* ---------- Hero (marfim) ---------- */
-.hero{background-color:var(--ivory);background-image:var(--tex-paper);padding:clamp(40px,5vw,72px) 0 clamp(72px,8vw,112px);overflow-x:clip}
+.hero{background-color:var(--ivory);background-image:var(--tex-paper);padding:clamp(40px,5vw,72px) 0 clamp(56px,6vw,80px);overflow-x:clip}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"copy photo" "panel photo";column-gap:clamp(48px,7vw,104px);row-gap:var(--s5);align-items:start}
 .copy{grid-area:copy}
 .hero h1{font-size:var(--fs-h1);line-height:1.04;color:var(--navy)}
@@ -152,10 +151,11 @@ p{margin:0}
 .hint{font-size:var(--fs-sm);color:var(--muted);margin-top:12px;line-height:1.5}
 
 /* ---------- Compromissos (faixa névoa) ---------- */
-.proof{background-color:var(--mist);background-image:var(--tex-linen);padding:clamp(48px,6vw,72px) 0}
+.proof{background-color:var(--ivory);background-image:var(--tex-paper);padding:0 0 clamp(48px,6vw,72px)}
+.proof .wrap{border-top:1px solid var(--line);padding-top:clamp(32px,4vw,48px)}
 .proof ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
 .proof li{padding:var(--s2) var(--s4)}
-.proof li+li{border-left:1px solid oklch(22% .04 260 / .18)}
+.proof li+li{border-left:1px solid var(--line)}
 .proof strong{display:block;font:500 var(--fs-ui)/1.3 var(--serif);font-size:1.1875rem;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:10px}
 .proof span{display:block;font-size:var(--fs-ui);color:var(--muted);line-height:1.55;max-width:30ch;margin-inline:auto}
 .proof a{color:var(--navy);text-underline-offset:3px}.proof a:hover{color:var(--bronze)}
@@ -163,7 +163,8 @@ p{margin:0}
 /* ---------- Citação ---------- */
 .quote{text-align:center;padding:clamp(80px,9vw,128px) 0}
 .quote blockquote{margin:0 auto;max-width:30ch;font:italic 500 var(--fs-h3)/1.3 var(--serif);color:var(--navy);text-wrap:balance}
-.quote cite{display:block;margin-top:var(--s3);font:400 var(--fs-script)/1 var(--script);font-style:normal;color:var(--bronze)}
+.quote cite{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:var(--s4);font:600 var(--fs-xs)/1.4 var(--sans);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze)}
+.quote cite::before,.quote cite::after{content:"";width:40px;height:1px;background:currentColor;opacity:.5}
 
 /* ---------- Áreas: cartões marinho e névoa ---------- */
 .serv{padding-top:0}
@@ -190,9 +191,7 @@ p{margin:0}
 .steps .title{margin-bottom:var(--s5)}
 .steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);counter-reset:s}
 .steps li{counter-increment:s;padding:var(--s4);border-radius:var(--r)}
-.steps li:nth-child(1){background-color:var(--mist);background-image:var(--tex-linen)}
-.steps li:nth-child(2){background-color:var(--sand);background-image:var(--tex-paper)}
-.steps li:nth-child(3){background-color:var(--mist-2);background-image:var(--tex-linen)}
+.steps li{background-color:var(--ivory);background-image:var(--tex-paper);border-top:2px solid var(--bronze)}
 .steps h3{font-size:var(--fs-h4);color:var(--navy);margin-bottom:12px}
 .steps h3::before{content:counter(s) ". ";color:var(--bronze);font-variant-numeric:lining-nums}
 .steps li p{color:var(--muted);max-width:32ch}
@@ -205,16 +204,14 @@ p{margin:0}
 .pic::before{content:"";position:absolute;right:0;bottom:0;width:80%;height:80%;background-color:var(--mist);background-image:var(--tex-linen)}
 .pic img{position:relative;width:100%;aspect-ratio:1;object-fit:cover}
 .about p{color:var(--muted);max-width:52ch;font-size:var(--fs-lead);line-height:1.65;margin-top:var(--s4)}
-.sign{margin:var(--s4) 0 var(--s5)}
-.sign b{display:block;font:400 var(--fs-script)/1 var(--script);color:var(--navy)}
+.sign{margin:var(--s3) 0 var(--s5)}
 .sign span{display:block;font:600 var(--fs-xs)/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 
 /* ---------- Dúvidas: cartão de contato + perguntas ---------- */
 .faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(48px,7vw,104px);align-items:start}
 .contact{position:sticky;top:128px;overflow:hidden;background-color:var(--navy);background-image:var(--tex-felt),var(--light);color:var(--on-navy);padding:clamp(32px,4vw,48px);border-radius:var(--r)}
 .contact::after{content:"";position:absolute;right:-36px;top:-20px;width:190px;aspect-ratio:499/352;background:url("images/monograma-rp-dourado.png") no-repeat center/contain;opacity:.14;pointer-events:none}
-.contact .who b{display:block;font:400 clamp(2.75rem,2.3rem + 1.5vw,3.75rem)/.85 var(--script);color:var(--brass-soft)}
-.contact .who span{display:block;font:500 var(--fs-h5)/1.2 var(--serif);letter-spacing:.22em;text-transform:uppercase}
+.contact .who span{display:block;font-family:var(--serif);font-weight:500;font-size:var(--fs-h5);line-height:1.2;letter-spacing:.2em;text-transform:uppercase;color:var(--on-navy)}
 .contact .who small{display:block;margin-top:8px;font:600 var(--fs-xs)/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--on-navy-muted)}
 .contact p{color:var(--on-navy-muted);margin:var(--s4) 0;max-width:30ch;position:relative}
 .contact .acts{position:relative;display:grid;gap:12px}
@@ -231,7 +228,7 @@ p{margin:0}
 .faq details p{padding:0 68px var(--s4) 0;color:var(--muted);max-width:60ch}
 
 /* ---------- Chamada final: foto de materiais + marfim ---------- */
-.final{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);background-color:var(--sand);background-image:var(--tex-paper)}
+.final{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);background-color:var(--ivory);background-image:var(--tex-paper)}
 .final .img{min-height:480px;background:url("images/escritorio-detalhe.jpg") 40% 45%/cover}
 .final .txt{padding:clamp(64px,8vw,112px) clamp(32px,6vw,96px);display:flex;flex-direction:column;justify-content:center}
 .final .title{margin-bottom:var(--s3)}
@@ -270,12 +267,13 @@ html{scroll-padding-top:80px}
 .badge{padding:0 0 8px}
 .panel{padding:var(--s3) 20px}
 .proof ul{grid-template-columns:1fr}
-.proof li{padding:var(--s3) 0}.proof li+li{border-left:0;border-top:1px solid oklch(22% .04 260 / .18)}
+.proof li{padding:var(--s3) 0}.proof li+li{border-left:0;border-top:1px solid var(--line)}
 .title .caps{gap:14px;letter-spacing:.16em}
 .cards{grid-template-columns:1fr}
 .card{padding:var(--s4) var(--s3)}
 .card .btn{align-self:stretch;padding:0 12px;font-size:var(--fs-sm)}
 .opt{display:none}
+.quote cite::before,.quote cite::after{display:none}
 .steps ol{grid-template-columns:1fr;gap:12px}
 .steps li{padding:var(--s3)}
 .about .wrap{grid-template-columns:1fr;gap:var(--s5)}
@@ -340,11 +338,11 @@ footer .legal{padding-bottom:104px}
 
 <section class="quote" aria-label="Recado da advogada"><div class="wrap">
 <blockquote>“Meu trabalho é explicar o seu caso com calma, para você decidir com segurança.”</blockquote>
-<cite>Rafaela Pastre</cite>
+<cite>Rafaela Pastre · Advogada</cite>
 </div></section>
 
 <section class="serv sec" id="areas"><div class="wrap">
-<h2 class="title"><span class="sc">Como</span><span class="caps">posso ajudar</span></h2>
+<h2 class="title solo"><span class="caps">Como posso ajudar</span></h2>
 <div class="cards">
 <article class="card navy dark">
 <p class="num">I.</p>
@@ -357,7 +355,7 @@ footer .legal{padding-bottom:104px}
 <li>BPC/LOAS</li>
 <li>Pensão por morte</li>
 </ul>
-<a class="btn brass" data-topic="0" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">Falar sobre INSS<span class="opt"> no WhatsApp</span> <span class="arrow" aria-hidden="true">→</span></a>
+<a class="btn brass" data-topic="0" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener"><span>Falar sobre INSS<span class="opt"> no WhatsApp</span></span> <span class="arrow" aria-hidden="true">→</span></a>
 </article>
 <article class="card mist">
 <p class="num">II.</p>
@@ -369,14 +367,14 @@ footer .legal{padding-bottom:104px}
 <li>Regularização de imóvel herdado</li>
 <li>Orientação sobre documentos e prazos</li>
 </ul>
-<a class="btn" data-topic="1" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">Falar sobre inventário<span class="opt"> no WhatsApp</span> <span class="arrow" aria-hidden="true">→</span></a>
+<a class="btn" data-topic="1" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener"><span>Falar sobre inventário<span class="opt"> no WhatsApp</span></span> <span class="arrow" aria-hidden="true">→</span></a>
 </article>
 </div>
 </div></section>
 
 <section class="steps sec" id="como-funciona" style="padding-top:0"><div class="wrap">
-<h2 class="title"><span class="sc">Passo a passo</span><span class="caps">do primeiro atendimento</span></h2>
-<p class="intro" style="margin:-24px 0 var(--s5)">Antes de contratar, você entende o seu caso e sabe quanto vai custar.</p>
+<h2 class="title solo"><span class="caps">Como funciona</span></h2>
+<p class="intro" style="margin:calc(var(--s3) - var(--s5)) 0 var(--s5)">Antes de contratar, você entende o seu caso e sabe quanto vai custar.</p>
 <ol>
 <li><h3>Você conta o caso</h3><p>Por WhatsApp ou ligação, com as informações que tiver em mãos.</p></li>
 <li><h3>Analiso a situação</h3><p>Verifico seus direitos e explico o que é possível fazer.</p></li>
@@ -389,14 +387,14 @@ footer .legal{padding-bottom:104px}
 <div>
 <h2 class="title"><span class="sc">Prazer,</span><span class="caps">sou a Rafaela</span></h2>
 <p>Aqui entra o texto curto sobre a Rafaela: formação, anos de experiência e o jeito dela de atender e acompanhar cada cliente.</p>
-<div class="sign"><b>Rafaela Pastre</b><span>Advogada · OAB SP 424.819</span></div>
-<a class="btn line js-wa" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">Falar comigo</a>
+<p class="sign"><span>Advogada · OAB SP 424.819</span></p>
+<a class="btn ghost js-wa" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">Falar comigo <span class="arrow" aria-hidden="true">→</span></a>
 </div>
 </div></section>
 
 <section class="faq sec" id="duvidas"><div class="wrap">
 <aside class="contact dark">
-<div class="who"><b>Rafaela</b><span>Pastre</span><small>Advogada · OAB SP 424.819</small></div>
+<div class="who"><span>Rafaela Pastre</span><small>Advogada · OAB SP 424.819</small></div>
 <p>Se a sua dúvida não estiver aqui, mande pelo WhatsApp. Eu mesma respondo.</p>
 <div class="acts">
 <a class="btn brass js-wa" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">Enviar minha dúvida <span class="arrow" aria-hidden="true">→</span></a>
@@ -404,7 +402,7 @@ footer .legal{padding-bottom:104px}
 </div>
 </aside>
 <div>
-<h2 class="title"><span class="sc">Dúvidas</span><span class="caps">frequentes</span></h2>
+<h2 class="title solo"><span class="caps">Dúvidas frequentes</span></h2>
 <details><summary>O INSS negou meu benefício. O que fazer?<i aria-hidden="true"></i></summary><p>Texto de exemplo: a negativa pode ser revista. Envie a carta do INSS e analiso se cabe recurso ou ação.</p></details>
 <details><summary>Quanto tempo leva um inventário?<i aria-hidden="true"></i></summary><p>Texto de exemplo: em cartório, costuma ser mais rápido do que no judicial. O prazo depende dos documentos e do acordo entre os herdeiros.</p></details>
 <details><summary>Preciso ir ao escritório?<i aria-hidden="true"></i></summary><p>Texto de exemplo: quase todo o atendimento pode ser feito por WhatsApp e ligação.</p></details>
