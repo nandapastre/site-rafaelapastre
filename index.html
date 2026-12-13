@@ -46,9 +46,6 @@ p{margin:0}
 .wrap{width:min(1200px,100% - 48px);margin-inline:auto}
 .skip{position:absolute;left:16px;top:-60px;background:var(--navy);color:var(--on-navy);padding:10px 16px;z-index:50;border-radius:var(--r)}
 .skip:focus{top:12px}
-.eyebrow{display:flex;align-items:center;gap:12px;font:600 13px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:var(--s3)}
-.eyebrow::before{content:"";width:32px;height:1px;background:currentColor;flex:none}
-.dark .eyebrow{color:var(--gold-soft)}
 .h2{font-size:clamp(38px,4.6vw,60px)}
 .sec{padding:var(--s8) 0}
 .ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -82,7 +79,7 @@ p{margin:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);grid-template-areas:"copy photo" "panel photo";column-gap:var(--s6);row-gap:var(--s4);align-items:end}
 .copy{grid-area:copy}
 .hero h1{font-size:clamp(46px,5vw,70px);line-height:1.02}
-.hero h1 em{font-style:italic;font-weight:500;color:var(--gold-ink)}
+.hero h1 .accent{color:var(--gold-ink)}
 .lead{font-size:20px;color:var(--muted);max-width:44ch;margin-top:var(--s3)}
 .photo{grid-area:photo;margin:0;position:relative;align-self:center;max-width:420px;justify-self:end;width:100%}
 .photo .arch{position:relative;isolation:isolate}
@@ -107,23 +104,22 @@ p{margin:0}
 .panel .btn{width:100%}
 
 /* ---------- Proof strip ---------- */
-.proof{background:var(--navy);color:var(--on-navy)}
+.proof{background:var(--navy);color:var(--on-navy);padding:var(--s5) 0}
 .proof ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
-.proof li{display:flex;gap:18px;align-items:flex-start;padding:var(--s5) var(--s4);border-left:1px solid var(--line-navy)}
-.proof li:first-child{border-left:0;padding-left:0}
+.proof li{display:flex;gap:18px;align-items:flex-start;padding:var(--s1) var(--s4)}
+.proof li+li{border-left:1px solid var(--line-navy)}
+.proof li:first-child{padding-left:0}
 .proof .ico{width:30px;height:30px;color:var(--gold-soft);margin-top:4px}
 .proof strong{display:block;font:600 25px/1.15 var(--serif);margin-bottom:6px}
-.proof span{font-size:16px;color:var(--on-navy-muted);line-height:1.5}
+.proof span{display:block;font-size:16px;color:var(--on-navy-muted);line-height:1.5}
 
 /* ---------- Services ---------- */
 .serv{background:var(--sand)}
 .head{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:end;margin-bottom:var(--s6)}
 .head > p{color:var(--muted);max-width:46ch;font-size:19px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
-.card{position:relative;display:flex;flex-direction:column;background:var(--paper);border-radius:12px;padding:var(--s5);border:1px solid var(--line);transition:transform .3s,box-shadow .3s,border-color .3s;overflow:hidden}
-.card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s}
-.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
-.card:hover::before{transform:scaleX(1)}
+.card{display:flex;flex-direction:column;background:var(--paper);border-radius:12px;padding:var(--s5);border:1px solid var(--line);transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--gold)}
 .card .num{font:500 italic 22px/1 var(--serif);font-variant-numeric:lining-nums;color:var(--gold-ink);margin-bottom:var(--s4)}
 .card h3{font-size:clamp(34px,3.2vw,44px);margin-bottom:var(--s2)}
 .card > p{color:var(--muted);margin-bottom:var(--s4)}
@@ -147,7 +143,7 @@ p{margin:0}
 .seal::before{content:"";position:absolute;inset:18px;border:1px solid var(--line-navy);border-radius:var(--arch)}
 .seal img{width:62%}
 .about h2{margin-bottom:var(--s4)}
-.about p:not(.eyebrow){color:var(--on-navy-muted);max-width:54ch;font-size:19px}
+.about p{color:var(--on-navy-muted);max-width:54ch;font-size:19px}
 .sign{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line-navy);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
 .sign b{font:500 italic 34px/1 var(--serif);color:var(--gold-soft)}
 .sign span{font-size:15px;letter-spacing:.06em;color:var(--on-navy-muted)}
@@ -155,7 +151,7 @@ p{margin:0}
 /* ---------- FAQ ---------- */
 .faq .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:var(--s7);align-items:start}
 .faq aside{position:sticky;top:120px}
-.faq aside p:not(.eyebrow){color:var(--muted);margin:var(--s3) 0 var(--s4);max-width:34ch}
+.faq aside p{color:var(--muted);margin:var(--s3) 0 var(--s4);max-width:34ch}
 .faq details{border-top:1px solid var(--line)}
 .faq details:last-of-type{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s3) 0;font:600 27px/1.2 var(--serif);transition:color .2s}
@@ -221,8 +217,8 @@ html{scroll-padding-top:72px}
 .panel{padding:var(--s3);border-radius:12px}.panel .q{flex-direction:column;gap:8px}
 .chips{gap:8px}.chip{min-height:48px;padding:0 16px;font-size:15px}
 .proof ul{grid-template-columns:1fr}
-.proof li{padding:var(--s3) 0;border-left:0;border-top:1px solid var(--line-navy)}
-.proof li:first-child{border-top:0;padding-top:var(--s4)}.proof li:last-child{padding-bottom:var(--s4)}
+.proof{padding:var(--s2) 0}.proof li{padding:var(--s3) 0}.proof li+li{border-left:0;border-top:1px solid var(--line-navy)}
+
 .proof strong{font-size:23px}
 .head{grid-template-columns:1fr;gap:var(--s3);margin-bottom:var(--s5)}
 .head > p{font-size:17px}
@@ -276,8 +272,7 @@ footer .legal{padding-bottom:104px}
 <main id="conteudo">
 <section class="hero"><div class="wrap">
 <div class="copy">
-<p class="eyebrow">Advocacia previdenciária e sucessória</p>
-<h1>Aposentadoria, INSS e inventário explicados <em>com calma e clareza.</em></h1>
+<h1>Aposentadoria, INSS e inventário explicados <span class="accent">com calma e clareza.</span></h1>
 <p class="lead">Atendimento direto com a advogada, em linguagem simples, do início até a solução.</p>
 </div>
 <figure class="photo">
@@ -300,7 +295,7 @@ footer .legal{padding-bottom:104px}
 
 <section class="serv sec" id="areas"><div class="wrap">
 <div class="head">
-<div><p class="eyebrow">Áreas de atuação</p><h2 class="h2">Em que posso ajudar</h2></div>
+<div><h2 class="h2">Em que posso ajudar</h2></div>
 <p>Dois momentos que pedem cuidado: garantir o benefício a que você tem direito e organizar a herança da família sem desgaste.</p>
 </div>
 <div class="cards">
@@ -334,7 +329,7 @@ footer .legal{padding-bottom:104px}
 
 <section class="steps sec" id="como-funciona"><div class="wrap">
 <div class="head">
-<div><p class="eyebrow">Passo a passo</p><h2 class="h2">Como funciona o primeiro atendimento</h2></div>
+<div><h2 class="h2">Como funciona o primeiro atendimento</h2></div>
 <p>Sem compromisso e sem burocracia: você entende o seu caso antes de decidir qualquer coisa.</p>
 </div>
 <ol>
@@ -347,7 +342,6 @@ footer .legal{padding-bottom:104px}
 <section class="about sec dark" id="sobre"><div class="wrap">
 <div class="seal"><img src="images/monograma-rp-dourado.png" width="499" height="352" loading="lazy" alt=""></div>
 <div>
-<p class="eyebrow">Sobre a advogada</p>
 <h2 class="h2">Atenção a cada caso, do começo ao fim.</h2>
 <p>Aqui entra o texto curto sobre a Rafaela: formação, anos de experiência e o jeito dela de atender e acompanhar cada cliente.</p>
 <div class="sign"><b>Rafaela Pastre</b><span>OAB SP 424.819</span></div>
@@ -356,8 +350,7 @@ footer .legal{padding-bottom:104px}
 
 <section class="faq sec" id="duvidas"><div class="wrap">
 <aside>
-<p class="eyebrow">Dúvidas frequentes</p>
-<h2 class="h2">Perguntas que chegam todos os dias</h2>
+<h2 class="h2">Dúvidas frequentes</h2>
 <p>Não encontrou a sua? Mande sua pergunta, a resposta vem da própria advogada.</p>
 <a class="link js-wa" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">Enviar minha dúvida <svg class="ico"><use href="#i-arrow"/></svg></a>
 </aside>
