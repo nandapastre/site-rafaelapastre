@@ -51,12 +51,13 @@ interpolate-size:allow-keywords;
 --fs-sm:.9375rem;
 --fs-ui:1rem;
 --fs-body:clamp(1.0625rem,1rem + .2vw,1.125rem);
---fs-lead:clamp(1.125rem,1.05rem + .35vw,1.3125rem);
---fs-h4:clamp(1.5rem,1.35rem + .5vw,1.875rem);
---fs-h3:clamp(1.75rem,1.5rem + .9vw,2.5rem);
---fs-h2:clamp(2.5rem,1.6rem + 3vw,4.25rem);
---fs-h1:clamp(2.75rem,1.4rem + 3.7vw,5.25rem);
---fs-num:clamp(3rem,2.3rem + 2.4vw,4.5rem);
+--fs-lead:clamp(1.125rem,1.07rem + .25vw,1.25rem);
+--fs-h4:clamp(1.25rem,1.15rem + .4vw,1.5rem);
+--fs-h3:clamp(1.5rem,1.3rem + .65vw,1.875rem);
+--fs-h2:clamp(2rem,1.45rem + 1.9vw,3.25rem);
+--fs-h1:clamp(2.5rem,1.6rem + 2.9vw,4.25rem);
+--fs-num:clamp(2rem,1.6rem + 1vw,2.75rem);
+--fs-quote:clamp(1.75rem,1.3rem + 1.7vw,2.875rem);
 --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;
 --sec:clamp(104px,12vw,184px);
 }
@@ -184,7 +185,7 @@ p{margin:0}
 
 /* ---------- Citação: o único momento marinho ---------- */
 .quote{background-color:var(--navy);background-image:var(--light);color:var(--on-navy);padding:var(--sec) 0;text-align:center}
-.quote blockquote{margin:0 auto;max-width:24ch;font:400 var(--fs-h2)/1.12 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.quote blockquote{margin:0 auto;max-width:24ch;font:400 var(--fs-quote)/1.18 var(--serif);letter-spacing:-.01em;text-wrap:balance}
 .quote .hl{width:48px;margin:var(--s5) auto var(--s3);background:var(--brass)}
 .quote cite{display:block;font:600 var(--fs-cap)/1.4 var(--sans);font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-soft)}
 
