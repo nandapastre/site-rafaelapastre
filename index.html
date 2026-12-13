@@ -31,6 +31,7 @@ interpolate-size:allow-keywords;
 --taupe:oklch(83% .028 58);       /* meio disco */
 --taupe-ink:oklch(51% .03 58);    /* segundo tom do título */
 --navy:oklch(26% .08 260);
+--navy-soft:oklch(28% .06 258);
 --navy-2:oklch(32% .09 260);
 --navy-deep:oklch(20% .065 260);
 --ink:oklch(22% .035 260);
@@ -92,12 +93,24 @@ p{margin:0}
 .js .hl[data-r].in{transform:scaleX(1)}
 
 /* ---------- Botões e links ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;padding:0 30px;border:1px solid var(--navy);border-radius:var(--r);background:var(--navy);color:var(--on-navy);font:600 .875rem/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;text-align:center;cursor:pointer;transition:background-color .5s var(--ease),border-color .5s var(--ease),color .5s var(--ease)}
-.btn:hover{background:var(--navy-2);border-color:var(--navy-2)}
-.btn:active{background:var(--navy-deep)}
-.btn.sm{min-height:44px;padding:0 20px;font-size:.75rem}
-.arrow{display:inline-block;letter-spacing:0;transition:transform .5s var(--ease)}
-.btn:hover .arrow,.tlink:hover .arrow{transform:translateX(5px)}
+/* Botão principal: marinho suave, moldura interna em fio fino,
+   letra leve e seta desenhada. No hover, um tom mais claro
+   preenche da esquerda para a direita e o fio vira latão. */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:58px;padding:0 38px;border:0;border-radius:2px;background:var(--navy-soft);color:var(--on-navy);font:500 .8125rem/1.2 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;text-align:center;cursor:pointer;transition:color .7s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:oklch(33% .065 258);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.btn::after{content:"";position:absolute;inset:5px;border:1px solid oklch(97% .006 85 / .2);border-radius:1px;pointer-events:none;transition:border-color .8s var(--ease),inset .8s var(--ease)}
+.btn:hover::before{transform:scaleX(1)}
+.btn:hover::after{border-color:oklch(84% .075 80 / .55);inset:4px}
+.btn:active::before{background:var(--navy-deep)}
+/* Secundário (cabeçalho): só o contorno, preenche no hover */
+.btn.line{background:var(--bg);color:var(--navy);box-shadow:inset 0 0 0 1px var(--line-strong),inset 0 0 0 0 transparent;transition:color .7s var(--ease),box-shadow .8s var(--ease)}
+.btn.line::before,.btn.line::after{display:none}
+.btn.line:hover{background-color:var(--navy-soft);color:var(--on-navy);box-shadow:inset 0 0 0 1px var(--navy-soft),inset 240px 0 0 0 var(--navy-soft);transition:color .7s var(--ease),box-shadow .8s var(--ease),background-color 0s .8s}
+.btn.sm{min-height:46px;padding:0 24px;font-size:.75rem;letter-spacing:.2em}
+/* Seta desenhada: fio com ponta fina, alonga no hover */
+.arrow{position:relative;display:inline-block;flex:none;width:22px;height:1px;margin-right:12px;background:currentColor;font-size:0;color:inherit;transition:width .7s var(--ease),margin .7s var(--ease)}
+.arrow::after{content:"";position:absolute;right:0;top:50%;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:translateY(-50%) rotate(45deg);transform-origin:center}
+.btn:hover .arrow,.tlink:hover .arrow{width:34px;margin-right:0}
 .tlink{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:500;color:var(--navy);text-decoration:none;transition:color .5s var(--ease)}
 .tlink::before,.tlink::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:var(--line-strong)}
 .tlink::after{background:var(--bronze);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
@@ -289,7 +302,7 @@ html{scroll-behavior:auto}
 <nav class="nav" aria-label="Principal">
 <div class="menu"><a href="#areas">Áreas</a><a href="#como-funciona">Como funciona</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a></div>
 <a class="phone" href="tel:+5500000000000"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span class="num">(00) 00000-0000</span><span class="lbl" hidden>Ligar</span></a>
-<a class="btn sm js-wa" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">Fale comigo</a>
+<a class="btn sm line js-wa" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">Fale comigo</a>
 </nav>
 </div></header>
 
