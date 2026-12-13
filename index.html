@@ -77,8 +77,8 @@ p{margin:0}
 
 /* Título de seção: palavra em assinatura + maiúsculas espaçadas com fio */
 .title{font-size:var(--fs-h2);display:flex;flex-direction:column;align-items:flex-start;color:var(--navy)}
-.title .sc{font:400 var(--fs-script)/.9 var(--script);color:var(--bronze);letter-spacing:0;margin-bottom:-.12em;padding-left:.05em}
-.title .caps{display:flex;align-items:center;gap:20px;font:500 var(--fs-h4)/1.25 var(--serif);letter-spacing:.2em;text-transform:uppercase}
+.title .sc{font-family:var(--script);font-weight:400;font-size:var(--fs-script);line-height:.9;color:var(--bronze);letter-spacing:0;margin-bottom:-.12em;padding-left:.05em}
+.title .caps{display:flex;align-items:center;gap:20px;font-family:var(--serif);font-weight:500;font-size:var(--fs-h4);line-height:1.25;letter-spacing:.2em;text-transform:uppercase}
 .title .caps::after{content:"";flex:none;width:clamp(40px,6vw,88px);height:1px;background:var(--bronze);opacity:.6}
 .title.center{align-items:center;text-align:center}
 .title.center .caps::after{display:none}
@@ -173,7 +173,7 @@ p{margin:0}
 .card.navy{background-color:var(--navy);background-image:var(--tex-felt),var(--light);color:var(--on-navy)}
 .card.mist{background-color:var(--mist);background-image:var(--tex-linen)}
 .card .num{font:500 var(--fs-h5)/1 var(--serif);font-variant-numeric:lining-nums;color:var(--bronze);margin-bottom:var(--s4)}
-.card h3{font:500 var(--fs-h5)/1.25 var(--serif);letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:var(--s2)}
+.card h3{font-family:var(--serif);font-weight:500;font-size:var(--fs-h5);line-height:1.25;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:var(--s2)}
 .card > p{color:var(--muted);margin-bottom:var(--s4);max-width:44ch}
 .checks{list-style:none;margin:0 0 var(--s5);padding:0}
 .checks li{padding:12px 0 12px 22px;border-top:1px solid var(--line);position:relative}
